@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Launchpad — Sales Intelligence for Food Service Suppliers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;color:#111;background:#f7f5f0;-webkit-font-smoothing:antialiased;}
+
+/* ── TOKENS ── */
+:root{
+  --orange:#FF6B35;
+  --orange-dark:#e05520;
+  --orange-dim:rgba(255,107,53,0.08);
+  --orange-mid:rgba(255,107,53,0.18);
+  --void:#080808;
+  --void2:#111111;
+  --void3:#171717;
+  --cream:#f7f5f0;
+  --cream2:#eeeae2;
+  --white:#ffffff;
+  --ink:#111111;
+  --ink2:#3d3d3d;
+  --ink3:#777777;
+  --ink4:#aaaaaa;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.12);
+  --border-dark:rgba(255,255,255,0.07);
+  --border-dark2:rgba(255,255,255,0.12);
+  --serif:'Syne',sans-serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:62px;
+  background:rgba(8,8,8,0.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:.5px solid var(--border-dark);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-text{font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em;}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-link{font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s;letter-spacing:.01em;}
+.nav-link:hover{color:rgba(255,255,255,0.75);}
+.nav-cta{
+  background:var(--orange);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+  padding:9px 18px;border-radius:7px;text-decoration:none;
+  transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  background:var(--void);
+  padding:148px 48px 108px;
+  position:relative;overflow:hidden;
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:.4;
+}
+.hero-glow{
+  position:absolute;top:-160px;right:-60px;
+  width:560px;height:560px;
+  background:radial-gradient(circle,rgba(255,107,53,0.07) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-100px;left:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,107,53,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-rule{
+  position:absolute;bottom:0;left:0;right:0;height:.5px;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,107,53,0.25) 40%,rgba(255,107,53,0.25) 60%,transparent 100%);
+}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1;}
+
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:30px;
+  animation:fadeUp .5s ease both;
+}
+.hero-kicker-dash{width:20px;height:1px;background:var(--orange);}
+
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(40px,6.5vw,72px);
+  font-weight:800;line-height:1.0;
+  letter-spacing:-.035em;color:#fff;
+  margin-bottom:30px;
+  animation:fadeUp .5s .08s ease both;
+}
+.hero-h1 em{color:var(--orange);font-style:normal;}
+
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);
+  line-height:1.8;color:rgba(255,255,255,0.42);
+  max-width:600px;margin-bottom:48px;font-weight:300;
+  animation:fadeUp .5s .16s ease both;
+}
+.hero-sub b{color:rgba(255,255,255,0.75);font-weight:500;}
+
+.hero-btns{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  margin-bottom:72px;
+  animation:fadeUp .5s .24s ease both;
+}
+.btn-pri{
+  background:var(--orange);color:#fff;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:14px 26px;border-radius:8px;border:none;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:background .2s,transform .15s;letter-spacing:.01em;
+}
+.btn-pri:hover{background:var(--orange-dark);transform:translateY(-1px);}
+.btn-sec{
+  background:transparent;color:rgba(255,255,255,0.42);
+  font-family:var(--sans);font-size:14px;font-weight:300;
+  padding:14px 26px;border-radius:8px;
+  border:.5px solid rgba(255,255,255,0.12);cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.btn-sec:hover{border-color:rgba(255,255,255,0.28);color:rgba(255,255,255,0.7);}
+
+/* HERO STATS */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:.5px solid rgba(255,255,255,0.06);
+  padding-top:44px;
+  animation:fadeUp .5s .32s ease both;
+}
+.hero-stat{padding-right:36px;}
+.hero-stat+.hero-stat{
+  border-left:.5px solid rgba(255,255,255,0.06);
+  padding-left:36px;padding-right:36px;
+}
+.hero-stat:last-child{padding-right:0;}
+.hero-stat-n{
+  font-family:var(--serif);font-size:40px;font-weight:800;
+  color:var(--orange);letter-spacing:-.04em;margin-bottom:8px;line-height:1;
+}
+.hero-stat-l{font-size:12px;color:rgba(255,255,255,0.28);line-height:1.65;font-weight:300;}
+
+/* ── BODY WRAP ── */
+.body-wrap{background:var(--cream);}
+.section{padding:88px 48px;}
+.section-inner{max-width:800px;margin:0 auto;}
+.section+.section{border-top:.5px solid var(--border);}
+
+/* EYEBROW */
+.eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--orange);}
+
+/* HEADINGS */
+.sec-h2{
+  font-family:var(--serif);
+  font-size:clamp(30px,4.5vw,46px);
+  font-weight:700;line-height:1.06;
+  letter-spacing:-.03em;color:var(--ink);
+  margin-bottom:20px;
+}
+.sec-h2 em{color:var(--orange);font-style:normal;}
+.sec-lead{
+  font-size:17px;line-height:1.85;color:var(--ink2);
+  font-weight:300;max-width:640px;margin-bottom:52px;
+}
+.sec-lead b{color:var(--ink);font-weight:500;}
+
+/* ── PROBLEM LAYERS ── */
+.layer{margin-bottom:52px;padding-bottom:52px;border-bottom:.5px solid var(--border);}
+.layer:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+
+.layer-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.layer-eyebrow::after{content:'';flex:1;height:.5px;background:rgba(255,107,53,0.15);}
+
+.layer-h{
+  font-family:var(--serif);font-size:clamp(20px,3vw,26px);
+  font-weight:700;line-height:1.2;letter-spacing:-.02em;
+  color:var(--ink);margin-bottom:20px;
+}
+
+.layer-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.layer-p{font-size:14px;line-height:1.9;color:var(--ink2);font-weight:300;}
+.layer-p+.layer-p{margin-top:14px;}
+.layer-p b{color:var(--ink);font-weight:500;}
+.layer-p em{color:var(--orange);font-style:normal;font-weight:500;}
+
+.callout{
+  background:var(--white);
+  border:.5px solid var(--border2);
+  border-left:2px solid var(--orange);
+  border-radius:0 10px 10px 0;
+  padding:20px 20px;
+}
+.callout-lbl{
+  font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:10px;
+}
+.callout p{font-size:13px;line-height:1.8;color:var(--ink2);font-weight:300;}
+.callout p b{color:var(--ink);font-weight:500;}
+.callout p+p{margin-top:10px;}
+
+/* TENDER NOTE */
+.tender-note{
+  background:rgba(0,0,0,0.03);
+  border:.5px solid var(--border);
+  border-radius:10px;padding:20px 22px;
+  margin-top:40px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.tender-note-icon{
+  width:28px;height:28px;border-radius:6px;
+  background:rgba(0,0,0,0.05);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.tender-note-t{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.tender-note-d{font-size:12px;line-height:1.75;color:var(--ink3);font-weight:300;}
+.tender-note-d b{color:var(--ink2);font-weight:500;}
+
+/* THREE PROBLEM SUMMARY */
+.problem-summary{
+  background:var(--void);border-radius:16px;
+  padding:36px;margin-top:56px;
+}
+.ps-label{
+  font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);margin-bottom:28px;
+}
+.ps-items{display:flex;flex-direction:column;gap:20px;}
+.ps-item{display:flex;gap:16px;align-items:flex-start;}
+.ps-num{
+  font-family:var(--serif);font-size:13px;font-weight:700;
+  color:var(--orange);flex-shrink:0;width:20px;margin-top:1px;
+}
+.ps-text{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.45);font-weight:300;}
+.ps-text b{color:rgba(255,255,255,0.82);font-weight:500;}
+
+/* ── FEATURES ── */
+.features-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--border);
+  border:.5px solid var(--border);border-radius:14px;overflow:hidden;
+}
+.feat{background:var(--cream);padding:30px 26px;transition:background .2s;}
+.feat:hover{background:var(--white);}
+.feat-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--orange-dim);border:.5px solid var(--orange-mid);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.feat-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em;}
+.feat-desc{font-size:13px;line-height:1.75;color:var(--ink3);font-weight:300;}
+.feat-tag{
+  display:inline-block;margin-top:12px;
+  font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;
+}
+.tag-ai{background:var(--orange-dim);color:var(--orange);border:.5px solid var(--orange-mid);}
+.tag-premium{background:rgba(20,184,166,0.06);color:#0d9488;border:.5px solid rgba(20,184,166,0.15);}
+.tag-edu{background:rgba(124,58,237,0.06);color:#7c3aed;border:.5px solid rgba(124,58,237,0.15);}
+
+/* ── PROOF ── */
+.proof-section{
+  background:var(--void3);
+  padding:96px 48px;
+  position:relative;overflow:hidden;
+}
+.proof-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:500px;height:300px;
+  background:radial-gradient(ellipse,rgba(255,107,53,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.proof-inner{max-width:680px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.proof-chevrons{margin-bottom:20px;opacity:.25;}
+.proof-quote{
+  font-family:var(--serif);
+  font-size:clamp(20px,3.5vw,32px);
+  font-weight:600;line-height:1.35;
+  letter-spacing:-.02em;color:#fff;
+  margin-bottom:32px;
+}
+.proof-rule{width:32px;height:1px;background:var(--orange);margin:0 auto 20px;}
+.proof-attr{font-size:12px;color:rgba(255,255,255,0.28);letter-spacing:.04em;font-weight:300;text-transform:uppercase;}
+.proof-attr b{color:rgba(255,255,255,0.5);font-weight:500;}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.p-card{
+  background:var(--white);border:.5px solid var(--border2);
+  border-radius:13px;padding:24px 18px;
+  position:relative;transition:transform .2s,border-color .2s;
+}
+.p-card:hover{transform:translateY(-3px);border-color:var(--ink4);}
+.p-card.featured{border-color:var(--orange);}
+.p-featured-badge{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--orange);color:#fff;
+  padding:3px 12px;border-radius:20px;white-space:nowrap;
+}
+.p-tier{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;}
+.p-price{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1;}
+.p-price span{font-size:13px;font-weight:300;color:var(--ink3);font-family:var(--sans);}
+.p-price.custom{font-size:22px;padding-top:4px;}
+.p-users{font-size:11px;color:var(--orange);font-weight:500;margin:6px 0 16px;}
+.p-divider{height:.5px;background:var(--border);margin-bottom:14px;}
+.p-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.p-feat{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-weight:300;}
+.p-feat::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:5px;}
+.p-btn{
+  width:100%;padding:10px 12px;border-radius:7px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  font-family:var(--sans);letter-spacing:.01em;border:none;
+  transition:all .15s;
+}
+.p-btn-pri{background:var(--orange);color:#fff;}
+.p-btn-pri:hover{background:var(--orange-dark);}
+.p-btn-sec{background:transparent;color:var(--ink2);border:.5px solid var(--border2);}
+.p-btn-sec:hover{background:var(--cream2);}
+.pricing-footnote{font-size:12px;color:var(--ink3);font-weight:300;text-align:center;}
+
+/* ── DEEP RESEARCH ── */
+.research-card{
+  background:var(--white);
+  border:.5px solid rgba(20,184,166,0.2);
+  border-radius:14px;padding:0;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.research-left{
+  padding:36px;
+  border-right:.5px solid rgba(20,184,166,0.15);
+}
+.research-right{
+  padding:36px;
+  background:rgba(20,184,166,0.02);
+}
+.research-spark{
+  font-size:28px;color:var(--orange);
+  margin-bottom:14px;display:block;
+}
+.research-h{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--ink);letter-spacing:-.02em;margin-bottom:12px;line-height:1.2;
+}
+.research-p{font-size:13px;line-height:1.8;color:var(--ink2);font-weight:300;}
+.research-pills-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;}
+.research-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.r-pill{
+  font-size:11px;font-weight:500;
+  color:#0d9488;background:rgba(20,184,166,0.07);
+  border:.5px solid rgba(20,184,166,0.15);
+  border-radius:20px;padding:5px 12px;
+}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.edu-card{background:var(--white);border:.5px solid var(--border2);border-radius:13px;padding:26px;}
+.edu-icon{
+  width:38px;height:38px;border-radius:8px;
+  background:rgba(124,58,237,0.06);border:.5px solid rgba(124,58,237,0.15);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.edu-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.2;}
+.edu-desc{font-size:13px;line-height:1.75;color:var(--ink3);font-weight:300;margin-bottom:14px;}
+.edu-link{font-size:12px;font-weight:600;color:#7c3aed;display:flex;align-items:center;gap:5px;}
+
+/* ── FOUNDER ── */
+.founder-grid{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start;}
+.founder-av{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:19px;font-weight:800;color:#fff;
+  flex-shrink:0;
+}
+.founder-name{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px;}
+.founder-role{font-size:13px;color:var(--ink3);font-weight:300;margin-bottom:20px;line-height:1.5;}
+.founder-body{font-size:15px;line-height:1.9;color:var(--ink2);font-weight:300;margin-bottom:24px;}
+.founder-body b{color:var(--ink);font-weight:500;}
+.founder-body p+p{margin-top:14px;}
+.founder-creds{display:flex;flex-wrap:wrap;gap:8px;}
+.cred{
+  font-size:11px;color:var(--ink2);font-weight:400;
+  background:var(--cream2);border:.5px solid var(--border2);
+  border-radius:20px;padding:5px 13px;
+}
+
+/* ── FORM SECTION ── */
+.form-section{background:var(--void2);padding:96px 48px;}
+.form-inner{max-width:640px;margin:0 auto;}
+.form-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.form-eyebrow::before{content:'';width:18px;height:1px;background:var(--orange);}
+.form-h2{
+  font-family:var(--serif);
+  font-size:clamp(30px,5vw,46px);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-.03em;color:#fff;margin-bottom:14px;
+}
+.form-sub{
+  font-size:15px;line-height:1.8;
+  color:rgba(255,255,255,0.38);font-weight:300;
+  margin-bottom:40px;
+}
+.form-sub b{color:rgba(255,255,255,0.68);font-weight:500;}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-field{display:flex;flex-direction:column;gap:6px;}
+.form-field.full{grid-column:1/-1;}
+.form-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
+.form-input{
+  background:rgba(255,255,255,0.04);
+  border:.5px solid rgba(255,255,255,0.1);
+  border-radius:8px;padding:12px 14px;
+  font-size:14px;font-weight:300;color:#fff;
+  font-family:var(--sans);outline:none;width:100%;
+  transition:border-color .2s;
+  -webkit-appearance:none;
+}
+.form-input::placeholder{color:rgba(255,255,255,0.18);}
+.form-input:focus{border-color:rgba(255,107,53,0.45);}
+select.form-input option{background:#1a1a1a;color:#fff;}
+textarea.form-input{resize:none;height:96px;line-height:1.6;}
+
+.interest-lbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin:16px 0 10px;}
+.interest-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px;}
+.int-btn{
+  font-size:12px;font-weight:300;padding:7px 14px;
+  border-radius:20px;border:.5px solid rgba(255,255,255,0.1);
+  background:transparent;color:rgba(255,255,255,0.38);
+  cursor:pointer;transition:all .15s;font-family:var(--sans);
+}
+.int-btn:hover{border-color:rgba(255,255,255,0.22);color:rgba(255,255,255,0.6);}
+.int-btn.on{background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3);color:var(--orange);}
+
+.submit-btn{
+  width:100%;padding:15px;background:var(--orange);color:#fff;
+  font-size:15px;font-weight:600;border:none;border-radius:8px;
+  cursor:pointer;font-family:var(--sans);letter-spacing:.01em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .2s,transform .15s;
+}
+.submit-btn:hover{background:var(--orange-dark);transform:translateY(-1px);}
+.submit-btn:disabled{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.3);transform:none;cursor:default;}
+.form-note{font-size:11px;color:rgba(255,255,255,0.2);text-align:center;margin-top:14px;font-weight:300;}
+
+/* ── CONNECT ── */
+.connect-section{background:var(--void3);padding:52px 48px;border-top:.5px solid rgba(255,255,255,0.04);}
+.connect-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.connect-card{
+  background:rgba(255,255,255,0.03);
+  border:.5px solid rgba(255,255,255,0.07);
+  border-radius:12px;padding:24px;
+  transition:border-color .2s;
+}
+.connect-card:hover{border-color:rgba(255,255,255,0.12);}
+.connect-title{font-family:var(--serif);font-size:16px;font-weight:700;color:#fff;margin-bottom:7px;}
+.connect-desc{font-size:13px;color:rgba(255,255,255,0.3);font-weight:300;margin-bottom:16px;line-height:1.65;}
+.connect-link{
+  font-size:13px;font-weight:600;color:var(--orange);
+  display:inline-flex;align-items:center;gap:5px;
+  text-decoration:none;transition:gap .15s;
+}
+.connect-link:hover{gap:9px;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--void);padding:28px 48px;
+  border-top:.5px solid rgba(255,255,255,0.04);
+}
+.footer-inner{max-width:800px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.footer-logo-text{font-family:var(--serif);font-size:14px;font-weight:700;color:rgba(255,255,255,0.25);}
+.footer-note{font-size:11px;color:rgba(255,255,255,0.15);font-weight:300;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:780px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero{padding:112px 24px 72px;}
+  .hero-stats{grid-template-columns:1fr;}
+  .hero-stat+.hero-stat{border-left:none;border-top:.5px solid rgba(255,255,255,0.06);padding-left:0;padding-top:24px;margin-top:24px;}
+  .section{padding:60px 24px;}
+  .layer-cols{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr 1fr;}
+  .research-card{grid-template-columns:1fr;}
+  .research-left{border-right:none;border-bottom:.5px solid rgba(20,184,166,0.15);padding:28px;}
+  .research-right{padding:28px;}
+  .edu-grid{grid-template-columns:1fr;}
+  .founder-grid{grid-template-columns:1fr;}
+  .proof-section{padding:72px 24px;}
+  .form-section{padding:64px 24px;}
+  .form-grid{grid-template-columns:1fr;}
+  .connect-section{padding:40px 24px;}
+  .connect-inner{grid-template-columns:1fr;}
+  footer{padding:24px;}
+  .footer-inner{flex-direction:column;gap:8px;text-align:center;}
+}
+@media(max-width:480px){
+  .pricing-grid{grid-template-columns:1fr;}
+  .hero-h1{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg width="22" height="22" viewBox="0 0 44 44" fill="none">
+      <polyline points="8,32 22,20 36,32" stroke="#FF6B35" stroke-opacity=".18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="8,24 22,12 36,24" stroke="#FF6B35" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="8,16 22,4 36,16" stroke="#FF6B35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-logo-text">Launchpad</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#problem">The problem</a>
+    <a class="nav-link" href="#product">Product</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#training">Training</a>
+    <a class="nav-link" href="#inquiry">Get in touch</a>
+  </div>
+  <a class="nav-cta" href="#inquiry">Request access</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-rule"></div>
+  <div class="hero-inner">
+
+    <div class="hero-kicker">
+      <span class="hero-kicker-dash"></span>
+      Built by someone who sells into this industry every day
+    </div>
+
+    <h1 class="hero-h1">
+      Your pipeline shouldn't<br>disappear when your<br>best rep <em>does.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Launchpad is built for <b>equipment manufacturers, distributors, wholesalers, and retailers</b> selling into the food service industry. The first AI-first sales intelligence platform designed specifically for how this market actually works — reactive, relationship-driven, and almost entirely uncontracted.
+    </p>
+
+    <div class="hero-btns">
+      <a class="btn-pri" href="#inquiry">
+        <svg width="14" height="14" viewBox="0 0 44 44" fill="none"><polyline points="8,28 22,16 36,28" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,18 22,6 36,18" stroke="rgba(255,255,255,.35)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Request early access
+      </a>
+      <a class="btn-sec" href="https://www.linkedin.com/in/matthew-williams-nisbets" target="_blank">Follow the build on LinkedIn →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n">0</div>
+        <div class="hero-stat-l">AI-first pipeline tools built<br>for food service suppliers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">~95%</div>
+        <div class="hero-stat-l">Of the market procures reactively —<br>no contracts, no forward visibility</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">Day 1</div>
+        <div class="hero-stat-l">A new rep starts with nothing.<br>Launchpad changes that.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── BODY ── -->
+<div class="body-wrap">
+
+  <!-- PROBLEM -->
+  <section class="section" id="problem">
+    <div class="section-inner">
+      <div class="eyebrow">The problem</div>
+      <h2 class="sec-h2">Selling into food service<br>means selling <em>blind.</em></h2>
+      <p class="sec-lead">
+        The businesses that supply the food service industry — equipment manufacturers, dealers, distributors, wholesalers — operate in a market that gives them almost no forward visibility. The intelligence needed to anticipate demand, protect relationships, and build a real pipeline <b>has never had anywhere to live.</b>
+      </p>
+
+      <!-- LAYER 01 -->
+      <div class="layer">
+        <div class="layer-eyebrow">01 — The market structure</div>
+        <div class="layer-h">Your customers don't forecast.<br>So neither can you.</div>
+        <div class="layer-cols">
+          <div>
+            <p class="layer-p">Contracted procurement exists at the top end of the market — large managed services like Compass Group and Sodexo, major retail chains like Woolworths and Coles, government health and defence, large hotel groups and venue operators. These accounts have mature procurement departments, formal supply chains, and contracts that are central to the commercial relationship.</p>
+            <p class="layer-p">But they represent a fraction of most suppliers' portfolios. <em>Everything below that level procures reactively.</em> Mid-market hospitality businesses, independent operators, franchise groups, smaller government buyers — no forward commitments, no purchase schedules, <b>no signal until the order arrives.</b></p>
+          </div>
+          <div class="callout">
+            <div class="callout-lbl">What this means for your sales team</div>
+            <p>In a market without contracted demand, <b>relationship intelligence is the only forecasting tool available.</b> Knowing your accounts deeply enough to anticipate demand before it surfaces isn't a nice-to-have. It's the only way to get ahead of the order.</p>
+            <p style="margin-top:12px;">And yet most suppliers have no systematic way to capture, store, or share that intelligence. It lives in someone's head — until it doesn't.</p>
+          </div>
+        </div>
+
+        <div class="tender-note">
+          <div class="tender-note-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="tender-note-t">A note on tenders</div>
+            <div class="tender-note-d">High-value project tenders — a new stadium, a hospital precinct, a landmark hotel fitout — represent a different sales motion entirely. Complex, competitive, resource-intensive, and <b>outside the core business of most equipment dealers and distributors.</b> Launchpad isn't built for the tender. It's built for everything that surrounds it — the ongoing relationships, the reactive mid-market accounts, and the enterprise partnerships that generate the consistent revenue your business runs on.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 02 -->
+      <div class="layer">
+        <div class="layer-eyebrow">02 — The succession risk</div>
+        <div class="layer-h">When your rep resigns,<br>the relationship goes with them.</div>
+        <div class="layer-cols">
+          <div>
+            <p class="layer-p">In most equipment suppliers, the most valuable commercial intelligence in the business — who the customer is, where the relationship stands, what they're likely to buy next, who the decision-makers are — <b>exists only in the account manager's head.</b> It isn't recorded. It isn't transferable.</p>
+            <p class="layer-p">The moment that person walks out the door, years of relationship equity walk out with them. The incoming rep starts from zero. <em>The customer notices.</em> And in an industry where the next order depends entirely on the strength of the relationship, starting from zero is a commercial risk most businesses are carrying without realising it.</p>
+          </div>
+          <div class="callout">
+            <div class="callout-lbl">The asset most businesses never build</div>
+            <p>A structured database of account intelligence — context, contacts, history, buying patterns, relationship notes — <b>is one of the most durable assets a sales organisation can own.</b> It outlasts any individual. It compounds over time. Most businesses in this industry have never built it, because the tools to do so have never existed for them.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 03 -->
+      <div class="layer">
+        <div class="layer-eyebrow">03 — The systems failure</div>
+        <div class="layer-h">The tools failed before<br>the habits could form.</div>
+        <div class="layer-cols">
+          <div>
+            <p class="layer-p">Excel filled the gap — until it didn't. One person locked in at a time. No mobile access in the field. Siloed by default, impossible to share in real time. Cumbersome enough that people stopped updating it — which meant the data degraded — which meant the tool lost credibility — <b>which meant people stopped using it entirely.</b></p>
+            <p class="layer-p">Data integrity depends on participation. Participation depends on the tool being worth using. A CRM nobody uses isn't just useless — <em>it creates false confidence in data that was never there.</em> The industry didn't fail to build good habits. The tools failed to make good habits possible.</p>
+          </div>
+          <div class="callout">
+            <div class="callout-lbl">A systems problem, not a people problem</div>
+            <p>The reactive procurement behaviour of food service buyers isn't purely cultural. <b>It's partly a consequence of suppliers never having the infrastructure to change it.</b> When there's nowhere effective to store proactive intelligence, nobody builds the habit of collecting it.</p>
+            <p style="margin-top:12px;">Launchpad changes the infrastructure first. <b>The behaviour follows.</b></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="problem-summary">
+        <div class="ps-label">Three problems. One platform.</div>
+        <div class="ps-items">
+          <div class="ps-item">
+            <div class="ps-num">01</div>
+            <div class="ps-text"><b>No forward visibility.</b> A market without contracted demand means your pipeline is invisible until the order arrives. Proactive relationship intelligence is the only answer — and Launchpad is where it lives.</div>
+          </div>
+          <div class="ps-item">
+            <div class="ps-num">02</div>
+            <div class="ps-text"><b>Intelligence that walks out the door.</b> Account context held by individuals — not the business — disappears the moment someone resigns. Launchpad makes it permanent, transferable, and owned by the organisation.</div>
+          </div>
+          <div class="ps-item">
+            <div class="ps-num">03</div>
+            <div class="ps-text"><b>Tools that killed participation.</b> The right behaviour never formed because the right infrastructure never existed. Launchpad is designed to be used — mobile-first, intuitive, and engaging enough that good habits become the default.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="section" id="product">
+    <div class="section-inner">
+      <div class="eyebrow">The product</div>
+      <h2 class="sec-h2">Everything your team needs.<br><em>Nothing they won't use.</em></h2>
+      <p class="sec-lead">Real-time pipeline visibility. AI-powered preparation. Account intelligence that belongs to the business — not the rep. Built mobile-first because that's where your team actually works.</p>
+
+      <div class="features-grid">
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 44 44" fill="none"><polyline points="8,32 22,20 36,32" stroke="#FF6B35" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,20 22,8 36,20" stroke="#FF6B35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="feat-title">Live pipeline & forecasting</div>
+          <div class="feat-desc">Health scores, weighted forecasts by close date and category, next actions, and deal values — visible in real time, across the whole team, from any device.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <div class="feat-title">✦ AI spark — 5 generation routes</div>
+          <div class="feat-desc">Value proposition, talking points, email draft, call script, and research brief — generated from real account context, not generic templates. Every output requires a deliberate tap. The rep decides.</div>
+          <span class="feat-tag tag-ai">AI-powered</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="feat-title">✦ Deep Research</div>
+          <div class="feat-desc">Live web intelligence on any account — news signals, business updates, expansion activity — distilled into a sharp brief before you walk in the door. One tap.</div>
+          <span class="feat-tag tag-premium">Premium</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="feat-title">Account & contact management</div>
+          <div class="feat-desc">Full contact records, activity logs, relationship history, and quote tracking — all linked to a single account profile that belongs to the business, not the rep who manages it.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </div>
+          <div class="feat-title">Map & territory view</div>
+          <div class="feat-desc">Geocoded accounts on a live map. Discover nearby prospects by venue type. Plan efficient field routes across your territory. See your patch the way it actually exists.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="feat-title">In-app training centre</div>
+          <div class="feat-desc">Guided onboarding, step-by-step walkthroughs, and a full help centre built directly into the platform. Reps reach full productivity fast. Managers stay in control.</div>
+          <span class="feat-tag tag-edu">Built in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- PROOF -->
+<section class="proof-section">
+  <div class="proof-glow"></div>
+  <div class="proof-inner">
+    <div class="proof-chevrons">
+      <svg width="36" height="36" viewBox="0 0 44 44" fill="none">
+        <polyline points="8,32 22,20 36,32" stroke="#FF6B35" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="8,22 22,10 36,22" stroke="#FF6B35" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="8,12 22,0 36,12" stroke="#FF6B35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="proof-quote">"The industry's reactive behaviour isn't just cultural — it's a consequence of never having the infrastructure to change it. Launchpad changes the infrastructure first. The behaviour follows."</p>
+    <div class="proof-rule"></div>
+    <p class="proof-attr"><b>Matthew Williams</b> · Founder, Launchpad · National Account Manager, Food Service Equipment Industry</p>
+  </div>
+</section>
+
+<div class="body-wrap">
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="section-inner">
+      <div class="eyebrow">Pricing</div>
+      <h2 class="sec-h2">Transparent pricing.<br><em>Built to scale with your team.</em></h2>
+      <p class="sec-lead">30-day free trial. No credit card required. Every plan includes the full mobile PWA — install on iOS or Android in seconds, no app store needed.</p>
+
+      <div class="pricing-grid">
+        <div class="p-card">
+          <div class="p-tier">Starter</div>
+          <div class="p-price">$99<span>/mo</span></div>
+          <div class="p-users">1–3 users</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <div class="p-feat">Pipeline CRM</div>
+            <div class="p-feat">✦ AI spark — 5 routes</div>
+            <div class="p-feat">10 research briefs/day</div>
+            <div class="p-feat">Map & territory</div>
+            <div class="p-feat">Contact management</div>
+            <div class="p-feat">Activity logging</div>
+          </div>
+          <button class="p-btn p-btn-sec" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Get early access</button>
+        </div>
+        <div class="p-card featured">
+          <div class="p-featured-badge">Most popular</div>
+          <div class="p-tier">Growth</div>
+          <div class="p-price">$299<span>/mo</span></div>
+          <div class="p-users">4–10 users</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <div class="p-feat">Everything in Starter</div>
+            <div class="p-feat">Manager dashboard</div>
+            <div class="p-feat">Unlimited research briefs</div>
+            <div class="p-feat">Product knowledge AI</div>
+            <div class="p-feat">Team activity analytics</div>
+            <div class="p-feat">Cross-team visibility</div>
+          </div>
+          <button class="p-btn p-btn-pri" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Get early access</button>
+        </div>
+        <div class="p-card">
+          <div class="p-tier">Pro</div>
+          <div class="p-price">$599<span>/mo</span></div>
+          <div class="p-users">11–25 users</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <div class="p-feat">Everything in Growth</div>
+            <div class="p-feat">✦ Deep Research included</div>
+            <div class="p-feat">Org structure view</div>
+            <div class="p-feat">Admin AI toggles</div>
+            <div class="p-feat">Advanced forecasting</div>
+            <div class="p-feat">Priority support</div>
+          </div>
+          <button class="p-btn p-btn-sec" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Get early access</button>
+        </div>
+        <div class="p-card">
+          <div class="p-tier">Enterprise</div>
+          <div class="p-price custom">Custom</div>
+          <div class="p-users">25+ users · White label</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <div class="p-feat">Full white label</div>
+            <div class="p-feat">Custom branding & subdomain</div>
+            <div class="p-feat">Isolated data environment</div>
+            <div class="p-feat">Org chart view</div>
+            <div class="p-feat">Dedicated onboarding</div>
+            <div class="p-feat">SLA support</div>
+          </div>
+          <button class="p-btn p-btn-sec" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Talk to Matthew</button>
+        </div>
+      </div>
+      <p class="pricing-footnote">White label from $999/month + setup · 12-month minimum · Custom pricing on request</p>
+    </div>
+  </section>
+
+  <!-- DEEP RESEARCH -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="eyebrow">Deep Research</div>
+      <h2 class="sec-h2">Walk in knowing more<br>than they <em>expect.</em></h2>
+      <p class="sec-lead">One tap. Live web intelligence on any account, surfaced and summarised before your visit. Available as a standalone add-on or included in Pro and Enterprise.</p>
+      <div class="research-card">
+        <div class="research-left">
+          <span class="research-spark">✦</span>
+          <div class="research-h">Live account intelligence, on demand.</div>
+          <p class="research-p">Deep Research pulls real-time signals from across the web — news, business updates, expansion activity, hiring signals, industry moves — and distils them into a sharp account brief. Branded as a Launchpad feature. One tap, in the app, before you walk in the door.</p>
+        </div>
+        <div class="research-right">
+          <div class="research-pills-label">What it surfaces</div>
+          <div class="research-pills">
+            <div class="r-pill">Pre-visit account briefs</div>
+            <div class="r-pill">Live business signals</div>
+            <div class="r-pill">News & announcements</div>
+            <div class="r-pill">Expansion activity</div>
+            <div class="r-pill">New site openings</div>
+            <div class="r-pill">Competitive moves</div>
+            <div class="r-pill">Tender & project signals</div>
+            <div class="r-pill">One tap · In-app</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="section" id="training">
+    <div class="section-inner">
+      <div class="eyebrow">Training & education</div>
+      <h2 class="sec-h2">Raise the floor of<br>your <em>whole team.</em></h2>
+      <p class="sec-lead">Built directly into Launchpad — so onboarding, upskilling, and AI capability training happen in the same place your team works every day. No separate portal. No additional login.</p>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="edu-title">Rep onboarding</div>
+          <div class="edu-desc">Step-by-step guided walkthroughs built into the app. New reps reach full productivity on day one — not day thirty. No classroom required.</div>
+          <div class="edu-link">Included in all plans →</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17,2 12,7 7,2"/></svg>
+          </div>
+          <div class="edu-title">Manager training centre</div>
+          <div class="edu-desc">Admin configuration, pipeline oversight, team reporting, and AI toggle management — all with in-app guidance built for sales leaders, not IT departments.</div>
+          <div class="edu-link">Growth plans and above →</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16 10,8"/></svg>
+          </div>
+          <div class="edu-title">AI capability workshops</div>
+          <div class="edu-desc">Live cohort sessions on getting the most from ✦ AI spark, Deep Research, and context quality. For teams who want to go beyond the basics and build a genuine AI-assisted sales practice.</div>
+          <div class="edu-link">Express interest below →</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="edu-title">Launchpad Academy — coming soon</div>
+          <div class="edu-desc">"How I built a SaaS with no coding background." A course for operators, commercial builders, and anyone who wants to learn how to build and leverage AI tools in their business.</div>
+          <div class="edu-link">Join the waitlist →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="eyebrow">The founder</div>
+      <h2 class="sec-h2">I built this because<br>I <em>needed</em> it.</h2>
+      <div class="founder-grid">
+        <div class="founder-av">MW</div>
+        <div>
+          <div class="founder-name">Matthew Williams</div>
+          <div class="founder-role">National Account Manager · Food Service Equipment Industry · Founder, Launchpad</div>
+          <div class="founder-body">
+            <p>I've spent my career in hospitality and food service — first as a founder and owner-operator for twelve years, then as a National Account Manager managing a multi-million dollar portfolio of major accounts. <b>I built Launchpad because I was living the problem I was trying to solve.</b></p>
+            <p>I watched account intelligence disappear when people resigned. I watched teams try to forecast from spreadsheets that hadn't been updated in six weeks. I watched reps spend their best hours on admin instead of relationships — not because they were disorganised, but because <b>the tools gave them no other option.</b></p>
+            <p>I also understood why the market was so reactive. When there's nowhere to store proactive intelligence, nobody builds the habit of collecting it. The behaviour follows the infrastructure — and the infrastructure had never existed for this industry.</p>
+            <p><b>This is the tool I wish I'd had for the last decade.</b> I'm building it in public, one section at a time, with the food service community I've been part of my whole career. If you're in this industry and you recognise this problem — I'd genuinely like to hear from you.</p>
+          </div>
+          <div class="founder-creds">
+            <span class="cred">12 years as founder & owner-operator</span>
+            <span class="cred">Major accounts portfolio</span>
+            <span class="cred">Food service equipment industry</span>
+            <span class="cred">Building in public</span>
+            <span class="cred">Melbourne, Australia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FORM -->
+<section class="form-section" id="inquiry">
+  <div class="form-inner">
+    <div class="form-eyebrow">Get in touch</div>
+    <h2 class="form-h2">Let's talk.</h2>
+    <p class="form-sub">
+      Whether you're a <b>sales leader</b> looking for better pipeline visibility, a <b>business owner</b> tired of losing account intelligence when people leave, or a <b>rep</b> who wants to stop working around tools that weren't built for you — fill this in and Matthew will get back to you directly.
+    </p>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith" id="f-name"/>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Company</label>
+        <input class="form-input" type="text" placeholder="Acme Foodservice Equipment" id="f-company"/>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Work email</label>
+        <input class="form-input" type="email" placeholder="jane@company.com.au" id="f-email"/>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Your role</label>
+        <input class="form-input" type="text" placeholder="National Sales Manager" id="f-role"/>
+      </div>
+      <div class="form-field full">
+        <label class="form-label">Team size</label>
+        <select class="form-input" id="f-size">
+          <option value="">Select...</option>
+          <option>Just me (1)</option>
+          <option>Small team (2–5)</option>
+          <option>Mid-sized team (6–15)</option>
+          <option>Large team (15–50)</option>
+          <option>Enterprise / white label enquiry</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="interest-lbl">I'm interested in</div>
+    <div class="interest-row">
+      <button class="int-btn" onclick="this.classList.toggle('on')">Early access</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">Pricing & plans</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">White label</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">✦ Deep Research</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">Training & education</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">AI workshops</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">Launchpad Academy</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">Partnership</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field full">
+        <label class="form-label">Anything else?</label>
+        <textarea class="form-input" id="f-message" placeholder="Tell me what you're working with — current tools, biggest challenge, what you'd want Launchpad to solve for your team..."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+      <svg width="14" height="14" viewBox="0 0 44 44" fill="none"><polyline points="8,28 22,16 36,28" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,18 22,6 36,18" stroke="rgba(255,255,255,.35)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Send enquiry
+    </button>
+    <p class="form-note">No spam. Matthew responds personally within 48 hours. Your details are never shared.</p>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect-section">
+  <div class="connect-inner">
+    <div class="connect-card">
+      <div class="connect-title">Follow the build</div>
+      <div class="connect-desc">Matthew posts regular updates on Launchpad's development on LinkedIn — what's shipping, what's next, and what the industry needs to hear.</div>
+      <a class="connect-link" href="https://www.linkedin.com/in/matthew-williams-nisbets" target="_blank">Connect on LinkedIn →</a>
+    </div>
+    <div class="connect-card">
+      <div class="connect-title">Try the live app</div>
+      <div class="connect-desc">Launchpad is a PWA — add it to your home screen directly from your browser. No app store. Works on iOS and Android today.</div>
+      <a class="connect-link" href="https://launchpad-kappa-eight.vercel.app" target="_blank">Open Launchpad →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#">
+      <svg width="18" height="18" viewBox="0 0 44 44" fill="none">
+        <polyline points="8,32 22,20 36,32" stroke="#FF6B35" stroke-opacity=".18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="8,24 22,12 36,24" stroke="#FF6B35" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="8,16 22,4 36,16" stroke="#FF6B35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="footer-logo-text">Launchpad</span>
+    </a>
+    <p class="footer-note">© 2026 Launchpad · Built in Melbourne · AI-first sales intelligence for food service suppliers</p>
+  </div>
+</footer>
+
+<script>
+const FORMSPREE_URL = 'https://formspree.io/f/xdaykqvo';
+
+const SUBMIT_ICON = '<svg width="14" height="14" viewBox="0 0 44 44" fill="none"><polyline points="8,28 22,16 36,28" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,18 22,6 36,18" stroke="rgba(255,255,255,.35)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+async function handleSubmit() {
+  const btn = document.getElementById('submit-btn');
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+
+  if (!name || !email) {
+    btn.style.background = '#7f1d1d';
+    btn.innerHTML = 'Please enter your name and email to continue';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.innerHTML = SUBMIT_ICON + ' Send enquiry';
+    }, 2500);
+    return;
+  }
+
+  const interests = [...document.querySelectorAll('.int-btn.on')]
+    .map(b => b.textContent.trim()).join(', ') || 'None selected';
+
+  const payload = {
+    name,
+    email,
+    company: document.getElementById('f-company').value.trim(),
+    role: document.getElementById('f-role').value.trim(),
+    team_size: document.getElementById('f-size').value || 'Not specified',
+    interests,
+    message: document.getElementById('f-message').value.trim() || 'No message provided',
+    submitted_at: new Date().toLocaleString('en-AU', {timeZone:'Australia/Sydney'}),
+    source: 'Launchpad Landing Page'
+  };
+
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  btn.innerHTML = 'Sending...';
+
+  try {
+    const res = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      btn.style.background = 'rgba(255,255,255,0.06)';
+      btn.style.color = 'rgba(255,255,255,0.4)';
+      btn.style.opacity = '1';
+      btn.innerHTML = '✓ Sent — Matthew will be in touch within 48 hours';
+    } else {
+      throw new Error('Non-OK response');
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.background = '#7f1d1d';
+    btn.innerHTML = 'Something went wrong — please try again';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.innerHTML = SUBMIT_ICON + ' Send enquiry';
+    }, 3000);
+  }
+}
+</script>
+</body>
+</html>
